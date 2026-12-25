@@ -1,0 +1,16 @@
+# Local personal config & state (never commit)
+accounts.json
+config/accounts.json
+last-account.json
+chrome-last-account.json
+
+# Build artifacts & OS junk
+dist/
+*.exe
+*.app/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

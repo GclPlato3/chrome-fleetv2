@@ -1,0 +1,41 @@
+{
+  "name": "chrome-fleetv2",
+  "version": "0.2.0",
+  "description": "Full-power zero-prompt multi-account Chrome router, unattended CDP batch/XHR capture engine, self-healing doctor, and lazy MCP wrapper for AI agents on Windows & macOS (Chrome 136+).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "chrome-fleetv2": "./scripts/chrome_cdp.mjs",
+    "chrome-fleet-batch": "./scripts/batch_fetch.mjs",
+    "chrome-fleet-mcp": "./scripts/mcp_wrapper.mjs",
+    "chrome-fleet-doctor": "./scripts/doctor.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "init": "node scripts/chrome_cdp.mjs init",
+    "list": "node scripts/chrome_cdp.mjs list all",
+    "doctor": "node scripts/doctor.mjs status",
+    "heal": "node scripts/doctor.mjs heal --dry-run"
+  },
+  "keywords": [
+    "chrome",
+    "cdp",
+    "mcp",
+    "chrome-devtools-mcp",
+    "multi-account",
+    "batch",
+    "ai-agent",
+    "windows",
+    "macos",
+    "browser-automation",
+    "xhr-capture"
+  ],
+  "os": [
+    "win32",
+    "darwin",
+    "linux"
+  ]
+}
