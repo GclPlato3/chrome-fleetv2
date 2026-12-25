@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-node:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax check scripts
+        shell: bash
+        run: |
+          node --check lib/cdp.mjs
+          node --check lib/config.mjs
+          node --check lib/permissions.mjs
+          node --check lib/platform.mjs
+          node --check scripts/batch_fetch.mjs
+          node --check scripts/chrome_cdp.mjs
+          node --check scripts/mcp_wrapper.mjs
+          node --check scripts/doctor.mjs
+          node --check scripts/apply_permissions.mjs
+      - name: Run smoke tests
+        run: npm test
+
+  build-windows-router:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build chrome-router.exe
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File windows/build-router.ps1
+      - name: Self-test --status with example config
+        run: |
+          $tmp = Join-Path $env:RUNNER_TEMP 'chrome-router-status.json'
+          $p = Start-Process -FilePath .\dist\chrome-router.exe -ArgumentList '--status','--config=config/accounts.example.json' -Wait -PassThru -RedirectStandardOutput $tmp
+          $out = Get-Content -Path $tmp -Raw -Encoding UTF8
+          Write-Host $out
+          if ($p.ExitCode -ne 0 -or -not $out.Contains('"resolvedTarget"')) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chrome-router-windows
+          path: dist/chrome-router.exe
+
+  check-macos-router:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax check macOS router & installer
+        run: |
+          python3 -m py_compile macos/chrome-router.py
+          bash -n macos/install-macos-app.sh
+          python3 macos/chrome-router.py --self-test --config=config/accounts.example.json
