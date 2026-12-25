@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "defaultAccount": "work",
+  "locale": "en",
+  "autoApplyPermissions": true,
+  "chromeBinary": null,
+  "accounts": [
+    {
+      "key": "work",
+      "label": "Work",
+      "subtitle": "you@company.com",
+      "badge": "Primary 9333",
+      "port": 9333,
+      "accent": "#1a73e8",
+      "profileDir": null
+    },
+    {
+      "key": "research",
+      "label": "Research",
+      "subtitle": "research@example.com",
+      "badge": "Probe 9334",
+      "port": 9334,
+      "accent": "#00897b",
+      "profileDir": null
+    },
+    {
+      "key": "sandbox",
+      "label": "Sandbox",
+      "subtitle": "sandbox@example.com",
+      "badge": "Isolated 9335",
+      "port": 9335,
+      "accent": "#8e24aa",
+      "profileDir": null
+    }
+  ],
+  "doctor": {
+    "proxy": null,
+    "proxyController": null,
+    "batchLockDirs": [],
+    "localServices": []
+  },
+  "extensions": {
+    "pinOnNonDefault": [],
+    "reloadIds": []
+  }
+}
